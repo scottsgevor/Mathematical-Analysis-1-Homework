@@ -1,0 +1,25 @@
+\section{引言与整体结构}\label{sec:intro}
+
+（占位）本节说明讲义的整理范围与思路：阅读张筑生《数学分析新讲》（重排本·第一册·第 2 版）第 122 页例 5 至第 127 页引理 4 中关于指数函数的内容，按照「定义—引理—定理—推论」的逻辑顺序重新组织，并交代各部分之间的依赖关系。
+
+本讲义各部分内容的逻辑依赖关系如图~\ref{fig:logic} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=10mm and 14mm,
+      box/.style={draw, rounded corners=2pt, align=center,
+                  inner sep=4pt, font=\small, minimum width=2.6cm},
+      arr/.style={-{Stealth[length=2.2mm]}, thick}
+    ]
+    \node[box] (def)  {定义\\（指数函数）};
+    \node[box, right=of def]  (lem)  {引理\\（基本性质）};
+    \node[box, right=of lem]  (thm)  {定理\\（主要结论）};
+    \node[box, below=of lem]  (rem)  {注\\（补充论证）};
+    \draw[arr] (def) -- (lem);
+    \draw[arr] (lem) -- (thm);
+    \draw[arr] (lem) -- (rem);
+  \end{tikzpicture}
+  \caption{各部分内容的逻辑依赖关系（占位示意，请按实际整理结果修改）}
+  \label{fig:logic}
+\end{figure}

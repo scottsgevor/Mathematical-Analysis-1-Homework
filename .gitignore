@@ -1,0 +1,13 @@
+# LaTeX 编译中间文件
+*.aux
+*.log
+*.xdv
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.bcf
+*.run.xml

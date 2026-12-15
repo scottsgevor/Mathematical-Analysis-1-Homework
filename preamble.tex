@@ -1,0 +1,152 @@
+% ============================================================
+%  导言区：页面、字体、页眉页脚、定理环境等
+%  版式参考《北京大学计算机基础能力手册》：
+%  宋体正文 + 黑体标题 + 蓝色超链接 + 页脚分隔线与两行说明 + 独立声明页
+% ============================================================
+
+% ---------- 页面 ----------
+\usepackage[
+  a4paper,
+  left=2.8cm, right=2.8cm,
+  top=2.6cm, bottom=3.0cm,
+  headheight=15pt, headsep=0.5cm, footskip=1.15cm
+]{geometry}
+
+% ---------- 数学、表格、列表 ----------
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\setlist{nosep}
+
+% ---------- 绘图（用于逻辑关系图） ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---------- 颜色 ----------
+\usepackage{xcolor}
+\definecolor{handoutgray}{RGB}{85,85,85}
+
+% ---------- 字体 ----------
+% 中文：沿用 ctex 的 Windows 字体方案（宋体正文、黑体标题、楷体强调）
+% 西文：TeX Gyre Termes / Heros（Times / Helvetica 风格）
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{TeX Gyre Cursor}[Scale=0.95]
+
+% ---------- 超链接 ----------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdftitle={\handouttitle},
+  pdfauthor={\handoutauthor},
+  pdfsubject={\handoutcourse}
+}
+\urlstyle{same}
+
+% ---------- 交叉引用 ----------
+\usepackage[noabbrev,nameinlink]{cleveref}
+\crefname{section}{节}{节}
+\crefname{subsection}{节}{节}
+\crefname{equation}{式}{式}
+\crefname{figure}{图}{图}
+\crefname{table}{表}{表}
+\crefname{definition}{定义}{定义}
+\crefname{theorem}{定理}{定理}
+\crefname{proposition}{命题}{命题}
+\crefname{lemma}{引理}{引理}
+\crefname{corollary}{推论}{推论}
+\crefname{example}{例}{例}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+
+% 页脚内容（两行小字，仿原手册页脚：分隔线 + 来源/版权信息）
+\newcommand{\handoutfooter}{%
+  {\scriptsize\color{handoutgray} 教材：张筑生《数学分析新讲》（重排本·第一册·第 2 版），第 122--127 页}\\[1pt]
+  {\scriptsize\color{handoutgray} \handoutcourse\quad\textbullet\quad 作者：\handoutauthor\quad\textbullet\quad 邮箱：\href{mailto:\handoutemail}{\handoutemail}}%
+}
+
+% 正文页：页眉左侧讲义标题、右侧页码；页脚分隔线 + 说明
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{handoutgray}\handouttitle}
+\fancyhead[R]{\small\color{handoutgray}\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\handoutfooter}
+
+% 声明页 / 目录页：无页眉，仅保留页脚
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.4pt}%
+  \fancyfoot[L]{\handoutfooter}%
+}
+
+% ---------- 标题样式 ----------
+\ctexset{
+  section = {
+    number = \arabic{section},
+    aftername = \quad,
+    format = \Large\heiti\raggedright,
+    beforeskip = 3.0ex plus 1ex minus 0.2ex,
+    afterskip = 1.8ex plus 0.2ex
+  },
+  subsection = {
+    number = \arabic{section}.\arabic{subsection},
+    aftername = \quad,
+    format = \large\heiti\raggedright
+  },
+  subsubsection = {
+    number = \arabic{section}.\arabic{subsection}.\arabic{subsubsection},
+    aftername = \quad,
+    format = \normalsize\heiti\raggedright
+  }
+}
+
+% ---------- 定理类环境（按节编号） ----------
+\newtheoremstyle{cn}
+  {6pt}        % 上方间距
+  {6pt}        % 下方间距
+  {\normalfont}% 正文样式
+  {0pt}        % 缩进
+  {\heiti}     % 标题字体
+  {}           % 标题后标点（留空）
+  {0.5em}      % 标题后间距
+  {}           % 标题格式
+
+\theoremstyle{cn}
+\newtheorem{definition}{定义}[section]
+\newtheorem{theorem}[definition]{定理}
+\newtheorem{proposition}[definition]{命题}
+\newtheorem{lemma}[definition]{引理}
+\newtheorem{corollary}[definition]{推论}
+\newtheorem{example}[definition]{例}
+\newtheorem*{remark}{注}
+
+\numberwithin{equation}{section}
+\renewcommand{\proofname}{证明}
+
+% ---------- 声明页条目（居中式悬挂排版，仿原手册版权声明页） ----------
+\newcommand{\statementitem}[2]{%
+  \par\addvspace{1.2em}%
+  {\centering\noindent\textbf{#1}\quad #2\par}%
+}
+
+% ---------- 常用数学记号 ----------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}

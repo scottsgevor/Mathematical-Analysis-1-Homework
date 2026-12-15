@@ -1,0 +1,33 @@
+\section{预备知识与定义}\label{sec:definition}
+
+（占位）本节给出后文所需的预备结论与指数函数的定义。以下内容同时演示模板中定义、引理、证明、注等环境的用法，正式撰写时请全部替换。
+
+\begin{definition}[指数函数]\label{def:exp}
+（占位）此处按教材第 122 页例 5 的路线给出指数函数的定义。
+\end{definition}
+
+\begin{lemma}\label{lem:sample}
+（占位）此处陈述一条引理。
+\end{lemma}
+
+\begin{proof}
+（占位）此处给出证明。交叉引用写法：\verb|\cref{def:exp}| 生成「\cref{def:exp}」；公式按节编号：
+
+\begin{equation}\label{eq:sample}
+  \ee^{x+y} = \ee^{x}\,\ee^{y}.
+\end{equation}
+
+行内公式用 \verb|$...$|，多行对齐用 \texttt{align} 环境；引用公式写 \verb|\cref{eq:sample}|，生成「\cref{eq:sample}」。
+\end{proof}
+
+\begin{example}\label{ex:sample}
+（占位）此处给出例题。
+\end{example}
+
+\begin{proof}[解]
+（占位）例题解答可这样写（证明环境带可选参数，可自定义标题）。
+\end{proof}
+
+\begin{remark}
+（占位）此处记录对教材论证细节的说明或补充。需要强调：模板里的占位文字不会出现在最终讲义里。
+\end{remark}
