@@ -41,14 +41,14 @@ $a=1$ 时 $a^x=1$ 为常值函数，在 $\R$ 上连续；通常约定指数函�
 \subsection{无穷远处的极限}
 
 \begin{lemma}[Bernoulli 不等式]\label{lem:bernoulli}
-设 $u>0$，$n\in\N$。则
+设 $u\ge-1$，$n\in\N$。则
 \[
   (1+u)^n\ge 1+nu.
 \]
 \end{lemma}
 
 \begin{proof}
-对 $n$ 归纳。$n=1$ 时取等号。若结论对 $n$ 成立，则
+对 $n$ 归纳。$n=1$ 时取等号。设结论对 $n$ 成立。因 $1+u\ge0$，由归纳假设，
 \[
   (1+u)^{n+1}
   =(1+u)^n(1+u)
@@ -85,5 +85,5 @@ $a=1$ 时 $a^x=1$ 为常值函数，在 $\R$ 上连续；通常约定指数函�
 \end{proof}
 
 \begin{remark}
-教材对 (1) 使用的估计 $a^n\ge1+n(a-1)$ 就是 Bernoulli 不等式，这里单列为\lemref{lem:bernoulli}并给出归纳证明；同时把取整函数 $\lfloor x\rfloor$ 的估计过程写清。由\thmref{thm:cont}与\lemref{lem:limits}，当 $a>1$ 时 $x\mapsto a^x$ 是 $\R$ 到 $(0,+\infty)$ 的严格递增连续双射，这为教材紧接着定义对数函数作好了准备；按作业范围，本讲义止于\lemref{lem:limits}。
+教材第一章 §5 已经证明了 Bernoulli 不等式（无编号定理，对 $u\ge-1$），这里在\lemref{lem:limits}中直接用来估计 $a^n$。为便于独立查阅，\lemref{lem:bernoulli}按教材结论重述并给出归纳证明；同时把取整函数 $\lfloor x\rfloor$ 的估计过程写清。由\thmref{thm:cont}与\lemref{lem:limits}，当 $a>1$ 时 $x\mapsto a^x$ 是 $\R$ 到 $(0,+\infty)$ 的严格递增连续双射，这为教材紧接着定义对数函数作好了准备；按作业范围，本讲义止于\lemref{lem:limits}。
 \end{remark}

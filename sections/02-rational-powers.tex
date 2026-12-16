@@ -4,7 +4,7 @@
 % ============================================================
 \section{预备知识：算术根与有理指数幂}\label{sec:rational}
 
-本节对应教材第 122 页例 5 至第 124 页引理 1，从算术根出发定义有理指数幂，建立有理指数幂的指数律、单调性与定量估计。以下用 $\N=\{1,2,\cdots\}$ 表示正整数集，$\Z,\Q,\R$ 分别表示整数集、有理数集、实数集，$\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数；除特别说明外，底数 $a$ 均为正实数。
+本节对应教材第 122 页例 5 至第 124 页引理 1，先补出自然数指数幂与整数指数幂，再介绍算术根并定义有理指数幂，最后建立有理指数幂的指数律、单调性与定量估计。以下用 $\N=\{1,2,\cdots\}$ 表示正整数集，$\Z,\Q,\R$ 分别表示整数集、有理数集、实数集，$\lfloor x\rfloor$ 表示不超过 $x$ 的最大整数；除特别说明外，底数 $a$ 均为正实数。
 
 \paragraph{引用的先前结论}
 为使逻辑关系清晰，下文直接引用教材前文已经证明的以下基本事实：
@@ -50,7 +50,51 @@ $b^m>0$ 由 $b>0$ 及定义用归纳法即得。两式的证明：对 $n$ 归纳
 \end{proof}
 
 \begin{remark}
-教材第 122 页例 5 起直接使用 $x^n$（$n\in\N$），并未在本节重新定义正整数指数幂，也没有单独证明其运算律，相当于默认了中学阶段的内容。为使整份讲义自洽并让后文 $x^n$ 的连续性与单调性证明有明确依据，\defref{def:natpow}与\lemref{lem:natpow}补出了自然数指数幂的递归定义及性质（归纳证明）。
+教材第 122 页例 5 起直接使用 $x^n$（$n\in\N$），并未在本节重新定义正整数指数幂，也没有单独证明其运算律，相当于默认了中学阶段的内容。为使整份讲义自洽并让后文 $x^n$ 的连续性与单调性证明有明确依据，\defref{def:natpow} 与\lemref{lem:natpow} 补出了自然数指数幂的递归定义及性质（归纳证明）。
+\end{remark}
+
+\subsection{整数指数幂}
+
+\begin{lemma}[整数指数幂]\label{lem:intpow}
+设 $b>0$。对 $k\in\N$ 规定 $b^{-k}:=\frac{1}{b^k}$。则 $b^p$ 对一切 $p\in\Z$ 有定义且为正，并且对任意 $p,q\in\Z$，
+\[
+  b^{p+q}=b^p b^q,\qquad (b^p)^q=b^{pq},\qquad b^{-p}=\frac{1}{b^p},\qquad b^0=1.
+\]
+此外，若 $b>1$ 且 $p<q$，则 $b^p<b^q$；若 $0<b<1$ 且 $p<q$，则 $b^p>b^q$。
+\end{lemma}
+
+\begin{proof}
+非负整数情形的定义与运算律由\defref{def:natpow} 与\lemref{lem:natpow} 给出，只需延拓到负整数。
+
+(i) 先证 $b^{p+q}=b^p b^q$。当 $p,q\ge0$ 时由\lemref{lem:natpow} 可得。当 $p\ge0>q=-k$（$k\in\N$）时：若 $p\ge k$，由自然数情形的指数律 $b^p=b^{p-k}b^k$，两边乘以 $b^{-k}=\frac{1}{b^k}$（$b^k>0$）得 $b^{p-k}=b^p b^{-k}$，故
+\[
+  b^{p+q}=b^{p-k}=b^p b^{-k}=b^p b^q;
+\]
+若 $p<k$，由 $b^k=b^p b^{k-p}$ 两边除以 $b^k b^{k-p}$（均为正），并利用 $b^{-r}=\frac{1}{b^r}$（$r\in\N$），得 $b^{-(k-p)}=b^p b^{-k}$，故
+\[
+  b^{p+q}=b^{-(k-p)}=b^p b^{-k}=b^p b^q.
+\]
+$p<0\le q$ 的情形同理；当 $p=-k<0$、$q=-l<0$ 时，由\lemref{lem:natpow}，
+\[
+  b^{p+q}=b^{-(k+l)}=\frac{1}{b^{k+l}}=\frac{1}{b^k b^l}=b^{-k}b^{-l}=b^p b^q.
+\]
+于是第一式对一切 $p,q\in\Z$ 成立。特别地，取 $q=-p$ 得 $b^p b^{-p}=b^0=1$，故 $b^{-p}=\frac{1}{b^p}$。
+
+(ii) 再证 $(b^p)^q=b^{pq}$。对 $q\in\N_0$ 归纳：$q=0$ 时由 $b^0=1$ 显然；若对 $q$ 成立，则由 (i)
+\[
+  (b^p)^{q+1}=(b^p)^q b^p=b^{pq}b^p=b^{p(q+1)}.
+\]
+若 $q=-m<0$（$m\in\N$），由负指数定义及上段结论，
+\[
+  (b^p)^q=\frac{1}{(b^p)^m}=\frac{1}{b^{pm}}=b^{-pm}=b^{pq},
+\]
+其中用到 $b^p>0$ 与 $b^{-r}=\frac{1}{b^r}$。
+
+(iii) 单调性：设 $p<q$，则 $k=q-p\in\N$，由 (i) 有 $b^q=b^{p+k}=b^p b^k$。若 $b>1$，由\lemref{lem:natpow}（正整数情形）知 $b^k>1$，又 $b^p>0$，故 $b^q>b^p$；若 $0<b<1$，则 $0<b^k<1$，故 $b^q<b^p$。
+\end{proof}
+
+\begin{remark}
+负整数指数幂 $b^{-k}=\frac{1}{b^k}$ 及其运算律、单调性在教材中同样没有展开，而是在需要时直接使用。上面的证明把整数指数的各种情形都归结到\lemref{lem:natpow} 的正整数情形，为\defref{def:ratpow}（其中 $m\in\Z$）以及后面\thmref{thm:ratlaw} 的证明提供了完整依据。
 \end{remark}
 
 \subsection{算术根的存在唯一性}
@@ -73,7 +117,7 @@ $b^m>0$ 由 $b>0$ 及定义用归纳法即得。两式的证明：对 $n$ 归纳
 故 $f_n$ 在 $x_0$ 连续（$x_0=0$ 时右连续），从而在 $[0,+\infty)$ 上连续。又当 $0\le x<y$ 时，
 \[
   y^n-x^n=(y-x)\sum_{k=0}^{n-1}y^{n-1-k}x^k>0
-  \quad(\text{至少有一项}\ y^{n-1}>0),
+  \quad(\text{至少有一项为正，即}\ y^{n-1}>0),
 \]
 故 $f_n$ 在 $[0,+\infty)$ 上严格递增。
 
@@ -86,60 +130,18 @@ $b^m>0$ 由 $b>0$ 及定义用归纳法即得。两式的证明：对 $n$ 归纳
 教材第 122 页例 5 直接引用了“$y=x^n$ 在 $[0,+\infty)$ 上严格递增并且连续，并把 $[0,+\infty)$ 映成 $[0,+\infty)$”以及反函数定理。上面把存在性（介值定理）、唯一性（严格单调）与反函数连续性分开写清楚，便于后文引用。
 \end{remark}
 
-\subsection{整数指数幂与有理指数幂的定义}
-
-\begin{lemma}[整数指数幂]\label{lem:intpow}
-设 $b>0$。对 $k\in\N$ 规定 $b^{-k}:=\frac{1}{b^k}$。则 $b^p$ 对一切 $p\in\Z$ 有定义且为正，并且对任意 $p,q\in\Z$，
-\[
-  b^{p+q}=b^p b^q,\qquad (b^p)^q=b^{pq},\qquad b^{-p}=\frac{1}{b^p},\qquad b^0=1.
-\]
-此外，若 $b>1$ 且 $p<q$，则 $b^p<b^q$；若 $0<b<1$ 且 $p<q$，则 $b^p>b^q$。
-\end{lemma}
-
-\begin{proof}
-非负整数情形的定义与运算律由\defref{def:natpow}与\lemref{lem:natpow}给出，只需延拓到负整数。
-
-(i) 先证 $b^{p+q}=b^p b^q$。当 $p,q\ge0$ 时由\lemref{lem:natpow}。当 $p\ge0>q=-k$（$k\in\N$）时：若 $p\ge k$，由自然数情形的指数律 $b^p=b^{p-k}b^k$，故
-\[
-  b^{p+q}=b^{p-k}=\frac{b^p}{b^k}=b^p b^{-k}=b^p b^q;
-\]
-若 $p<k$，由 $b^k=b^p b^{k-p}$ 两边取倒数得
-\[
-  b^{p+q}=b^{-(k-p)}=\frac{1}{b^{k-p}}=\frac{b^p}{b^k}=b^p b^{-k}=b^p b^q.
-\]
-$p<0\le q$ 的情形同理；当 $p=-k<0$、$q=-l<0$ 时，由\lemref{lem:natpow}，
-\[
-  b^{p+q}=b^{-(k+l)}=\frac{1}{b^{k+l}}=\frac{1}{b^k b^l}=b^{-k}b^{-l}=b^p b^q.
-\]
-于是第一式对一切 $p,q\in\Z$ 成立。特别地，取 $q=-p$ 得 $b^p b^{-p}=b^0=1$，故 $b^{-p}=\frac{1}{b^p}$。
-
-(ii) 再证 $(b^p)^q=b^{pq}$。对 $q\in\N_0$ 归纳：$q=0$ 时由 $b^0=1$ 显然；若对 $q$ 成立，则由 (i)
-\[
-  (b^p)^{q+1}=(b^p)^q b^p=b^{pq}b^p=b^{p(q+1)}.
-\]
-若 $q=-m<0$（$m\in\N$），由负指数定义及上段结论，
-\[
-  (b^p)^q=\frac{1}{(b^p)^m}=\frac{1}{b^{pm}}=b^{-pm}=b^{pq},
-\]
-其中用到 $b^p>0$ 与 $b^{-r}=\frac{1}{b^r}$。
-
-(iii) 单调性：设 $p<q$，则 $k=q-p\in\N$，由 (i) 有 $b^q=b^{p+k}=b^p b^k$。若 $b>1$，由\lemref{lem:natpow}（正整数情形）知 $b^k>1$，又 $b^p>0$，故 $b^q>b^p$；若 $0<b<1$，则 $0<b^k<1$，故 $b^q<b^p$。
-\end{proof}
-
-\begin{remark}
-负整数指数幂 $b^{-k}=\frac{1}{b^k}$ 及其运算律、单调性在教材中同样没有展开，而是在需要时直接使用。上面的证明把整数指数的各种情形都归结到\lemref{lem:natpow}的正整数情形，为\defref{def:ratpow}（其中 $m\in\Z$）以及后面\thmref{thm:ratlaw}的证明提供了完整依据。
-\end{remark}
+\subsection{有理指数幂的定义与良定义性}
 
 \begin{definition}[有理指数幂]\label{def:ratpow}
 设 $a>0$，$r\in\Q$。写 $r=\frac{m}{n}$，其中 $m\in\Z$，$n\in\N$，定义
 \[
   a^r:=a^{\frac{m}{n}}:=(a^{\frac{1}{n}})^m,
 \]
-其中 $a^{\frac{1}{n}}$ 由\propref{prop:root}给出，$(a^{\frac{1}{n}})^m$ 为\lemref{lem:intpow}中的整数指数幂。
+其中 $a^{\frac{1}{n}}$ 由\propref{prop:root} 给出，$(a^{\frac{1}{n}})^m$ 为\lemref{lem:intpow} 中的整数指数幂。
 \end{definition}
 
 \begin{remark}
-教材先对 $a\ge0$、$m,n\in\N$ 定义 $a^{\frac{m}{n}}=(a^{\frac{1}{n}})^m$，再对 $a>0$ 另行定义 $a^{-\frac{m}{n}}=\frac{1}{a}^{\frac{m}{n}}$，并规定 $a^0=1$。本讲义从指数函数的需要出发统一设 $a>0$：当 $m=0$ 时上式给出 $a^0=1$；当 $m<0$ 时，由\lemref{lem:intpow}它自动给出 $a^{\frac{m}{n}}=\frac{1}{a^{\frac{|m|}{n}}}$。这一定义必须在验证与分数表示 $\frac{m}{n}$ 的取法无关之后才是合理的，见\propref{prop:welldef}。
+教材先对 $a\ge0$、$m,n\in\N$ 定义 $a^{\frac{m}{n}}=(a^{\frac{1}{n}})^m$，再对 $a>0$ 另行定义 $a^{-\frac{m}{n}}=\frac{1}{a^{\frac{m}{n}}}$，并规定 $a^0=1$。本讲义从指数函数的需要出发统一设 $a>0$：当 $m=0$ 时上式给出 $a^0=1$；当 $m<0$ 时，由\lemref{lem:intpow} 它自动给出 $a^{\frac{m}{n}}=\frac{1}{a^{\frac{|m|}{n}}}$。这一定义必须在验证与分数表示 $\frac{m}{n}$ 的取法无关之后才是合理的，见\propref{prop:welldef}。
 \end{remark}
 
 \begin{proposition}[有理指数幂的良定义性]\label{prop:welldef}
@@ -156,17 +158,17 @@ $p<0\le q$ 的情形同理；当 $p=-k<0$、$q=-l<0$ 时，由\lemref{lem:natpow
 \end{proposition}
 
 \begin{proof}
+(1) 设 $r=\frac{m}{n}=\frac{m'}{n'}$，其中 $m,m'\in\Z$，$n,n'\in\N$。令 $b=a^{\frac{1}{nn'}}>0$。由于 $(b^{n'})^n=b^{nn'}=a$，由\propref{prop:root} 的算术根唯一性得 $a^{\frac{1}{n}}=b^{n'}$；同理 $a^{\frac{1}{n'}}=b^n$。于是由\lemref{lem:intpow} 及 $mn'=m'n$，
+\[
+  (a^{\frac{1}{n}})^m=(b^{n'})^m=b^{n'm}=b^{nm'}=(b^n)^{m'}=(a^{\frac{1}{n'}})^{m'}.
+\]
+故 $a^r$ 与分数表示无关。
+
 (2) 由\lemref{lem:intpow}，
 \[
   \bigl((a^{\frac{1}{n}})^p\bigr)^n=(a^{\frac{1}{n}})^{pn}=\bigl((a^{\frac{1}{n}})^n\bigr)^p=a^p.
 \]
-于是 $(a^{\frac{1}{n}})^p$ 是 $a^p>0$ 的一个正的 $n$ 次方根。由\propref{prop:root}中算术根的唯一性，得 $(a^{\frac{1}{n}})^p=(a^p)^{\frac{1}{n}}>0$。
-
-(1) 设 $r=\frac{m}{n}=\frac{m'}{n'}$，其中 $m,m'\in\Z$，$n,n'\in\N$。令 $b=a^{\frac{1}{nn'}}>0$。由于 $(b^{n'})^n=b^{nn'}=a$，由\propref{prop:root}的算术根唯一性得 $a^{\frac{1}{n}}=b^{n'}$；同理 $a^{\frac{1}{n}'}=b^n$。于是由\lemref{lem:intpow}及 $mn'=m'n$，
-\[
-  (a^{\frac{1}{n}})^m=(b^{n'})^m=b^{n'm}=b^{nm'}=(b^n)^{m'}=(a^{\frac{1}{n}'})^{m'}.
-\]
-故 $a^r$ 与分数表示无关。
+于是 $(a^{\frac{1}{n}})^p$ 是 $a^p>0$ 的一个正的 $n$ 次方根。由\propref{prop:root} 中算术根的唯一性，得 $(a^{\frac{1}{n}})^p=(a^p)^{\frac{1}{n}}>0$。
 
 (3) 写 $r=\frac{m}{n}$，由定义及\lemref{lem:intpow}，
 \[
@@ -192,11 +194,11 @@ $p<0\le q$ 的情形同理；当 $p=-k<0$、$q=-l<0$ 时，由\lemref{lem:natpow
 \]
 (1) 由\lemref{lem:intpow}，$(a^{\frac{1}{n}})^{k+l}=(a^{\frac{1}{n}})^k(a^{\frac{1}{n}})^l=a^p a^q$。
 
-(2) 若 $a>1$，则 $a^{\frac{1}{n}}>1$：否则由\propref{prop:root}的单调性得 $a=(a^{\frac{1}{n}})^n\le1$，矛盾。于是由\lemref{lem:intpow}，$k<l\Rightarrow(a^{\frac{1}{n}})^k<(a^{\frac{1}{n}})^l$，即 $a^p<a^q$。若 $0<a<1$，同理 $0<a^{\frac{1}{n}}<1$（否则 $a=(a^{\frac{1}{n}})^n\ge1$），故 $k<l\Rightarrow(a^{\frac{1}{n}})^k>(a^{\frac{1}{n}})^l$，即 $a^p>a^q$。
+(2) 若 $a>1$，则 $a^{\frac{1}{n}}>1$：否则由\propref{prop:root} 的单调性得 $a=(a^{\frac{1}{n}})^n\le1$，矛盾。于是由\lemref{lem:intpow}，$k<l\Rightarrow(a^{\frac{1}{n}})^k<(a^{\frac{1}{n}})^l$，即 $a^p<a^q$。若 $0<a<1$，同理 $0<a^{\frac{1}{n}}<1$（否则 $a=(a^{\frac{1}{n}})^n\ge1$），故 $k<l\Rightarrow(a^{\frac{1}{n}})^k>(a^{\frac{1}{n}})^l$，即 $a^p>a^q$。
 \end{proof}
 
 \begin{remark}
-教材定理 1 的证明中直接写出 $a^p=(a^{\frac{1}{n}})^k$，但没有说明 $p$ 换用其他分数表示时该等式仍成立；\propref{prop:welldef}补上了这一前提。证明中还用到整数指数幂的运算律与单调性（\lemref{lem:intpow}）。
+教材定理 1 的证明中直接写出 $a^p=(a^{\frac{1}{n}})^k$，但没有说明 $p$ 换用其他分数表示时该等式仍成立；\propref{prop:welldef} 补上了这一前提。证明中还用到整数指数幂的运算律与单调性（\lemref{lem:intpow}）。
 \end{remark}
 
 \subsection{有理指数幂的定量估计}
@@ -247,9 +249,9 @@ $p<0\le q$ 的情形同理；当 $p=-k<0$、$q=-l<0$ 时，由\lemref{lem:natpow
 \[
   \abs{a^r-1}=\abs{a^{-s}-1}=1-a^{-s}=\frac{a^s-1}{a^s}<a^s-1\le(a-1)s=(a-1)\abs{r}.
 \]
-综合三种情形，\cref{eq:rat-exp-est}成立；代回即得所证。
+综合三种情形，\cref{eq:rat-exp-est} 成立；代回即得所证。
 \end{proof}
 
 \begin{remark}
-教材引理 1 的证明在情形 2 中使用了 $(a^m)^{\frac{1}{n}}$，而按定义 $a^{\frac{m}{n}}=(a^{\frac{1}{n}})^m$；二者相等正是\propref{prop:welldef}(2)的内容。此外，教材直接引用了“关于几何平均数与算术平均数的不等式”，这里在\lemref{lem:amgm}中给出了证明。
+教材引理 1 的证明在情形 2 中使用了 $(a^m)^{\frac{1}{n}}$，而按定义 $a^{\frac{m}{n}}=(a^{\frac{1}{n}})^m$；二者相等正是\propref{prop:welldef}(2)的内容。此外，教材直接引用了第一章\S 5“关于几何平均数与算术平均数的不等式”，这里在\lemref{lem:amgm} 中给出另一种证明。
 \end{remark}
