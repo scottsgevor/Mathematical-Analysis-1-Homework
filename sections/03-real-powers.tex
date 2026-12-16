@@ -1,0 +1,170 @@
+% ============================================================
+%  第三节：从有理指数幂到实数指数幂
+%  对应教材第 124 页引理 2 至第 126 页引理 3
+% ============================================================
+\section{从有理指数幂到实数指数幂}\label{sec:real}
+
+本节对应教材第 124 页引理 2 至第 126 页引理 3。核心问题是：当指数 $x$ 为任意实数时，如何用有理指数幂的极限来定义 $a^x$。为此，先证明有理数在实数中的逼近性质，再证明有理指数幂序列的收敛性与极限的唯一性，然后给出实数指数幂的定义，并把有理情形的指数律、单调性与 Lipschitz 估计推广到实数情形。
+
+\subsection{有理数的逼近性质}
+
+\begin{lemma}[有理逼近与稠密性]\label{lem:dense}
+\begin{enumerate}
+  \item 对任意 $x\in\R$，存在有理数列 $\{p_n\}\subset\Q$ 使 $p_n\to x$；具体可取
+  \[
+    p_n=\frac{\lfloor 10^n x\rfloor}{10^n},\qquad p_n\le x<p_n+10^{-n}.
+  \]
+  \item 对任意 $\alpha<\beta$，存在有理数 $r,s$ 使 $\alpha<r<s<\beta$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 对每个 $n\in\N$，由 $\lfloor 10^nx\rfloor\le 10^nx<\lfloor 10^nx\rfloor+1$，两边除以 $10^n$ 得 $p_n\le x<p_n+10^{-n}$，即 $0\le x-p_n<10^{-n}$。因为 $10^{-n}\to0$（例如 $0<10^{-n}<\frac{1}{n}\to0$），由夹逼原理得 $p_n\to x$。
+
+(2) 取 $n\in\N$ 充分大，使 $10^{-n}<\frac{\beta-\alpha}{3}$（由阿基米德性，可取 $n$ 使 $10^n>\frac{3}{\beta-\alpha}$）。令
+\[
+  r=\frac{\lfloor 10^n\alpha\rfloor+1}{10^n}\in\Q,
+\]
+则 $\alpha<r\le\alpha+10^{-n}<\alpha+\frac{\beta-\alpha}{3}<\beta$。再取 $m\in\N$ 使 $10^{-m}<\beta-r$（因 $\beta-r>0$），令 $s=r+10^{-m}\in\Q$，则 $\alpha<r<s<\beta$。
+\end{proof}
+
+\subsection{有理指数幂序列的收敛性与极限的唯一性}
+
+\begin{lemma}[教材引理 2]\label{lem:ratseq}
+设 $a>0$，$x\in\R$。则：
+\begin{enumerate}
+  \item 若 $\{p_n\}\subset\Q$ 且 $p_n\to x$，则 $\{a^{p_n}\}$ 收敛；
+  \item 若 $\{p_n\},\{q_n\}\subset\Q$ 且 $p_n\to x$，$q_n\to x$，则
+  \[
+    \lim_{n\to\infty}a^{p_n}=\lim_{n\to\infty}a^{q_n}.
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+先设 $a>1$。
+
+(1) 收敛数列 $\{p_n\}$ 有界且为基本序列（Cauchy 列）。取 $M\in\N$ 使 $|p_n|\le M$ 对一切 $n$ 成立。任给 $\eps\in(0,1)$，由 Cauchy 准则，存在 $N\in\N$，使 $m,n>N$ 时 $|p_m-p_n|<\eps<1$。于是由\lemref{lem:lipq}及 $p_n\le M$，
+\[
+  |a^{p_m}-a^{p_n}|
+  \le a^{p_n}(a-1)|p_m-p_n|
+  \le a^M(a-1)\eps.
+\]
+这说明 $\{a^{p_n}\}$ 是基本序列，由 Cauchy 收敛准则知其收敛。
+
+(2) 取 $M\in\N$ 使 $|q_n|\le M$ 对一切 $n$ 成立。任给 $\eps\in(0,1)$，由 $p_n-q_n\to0$，存在 $N\in\N$，使 $n>N$ 时 $|p_n-q_n|<\eps<1$。于是由\lemref{lem:lipq}及 $q_n\le M$，
+\[
+  |a^{p_n}-a^{q_n}|
+  \le a^{q_n}(a-1)|p_n-q_n|
+  \le a^M(a-1)\eps,
+\]
+故 $\lim\limits_{n\to\infty}(a^{p_n}-a^{q_n})=0$。由 (1)，$\{a^{p_n}\}$ 与 $\{a^{q_n}\}$ 都收敛，结合极限的四则运算得
+\[
+  \lim_{n\to\infty}a^{p_n}
+  =\lim_{n\to\infty}\bigl((a^{p_n}-a^{q_n})+a^{q_n}\bigr)
+  =0+\lim_{n\to\infty}a^{q_n}
+  =\lim_{n\to\infty}a^{q_n}.
+\]
+
+现设 $0<a<1$。令 $b=\frac{1}{a}>1$。对有理数 $p\in\Q$，由\propref{prop:root}的算术根唯一性有 $b^{\frac{1}{n}}=\frac{1}{a^{\frac{1}{n}}}$（二者均为正，且 $n$ 次幂都等于 $\frac{1}{a}$），从而由\defref{def:ratpow}与\lemref{lem:intpow}得
+\[
+  b^p=\frac{1}{a^p},\qquad\text{即}\qquad a^p=\frac{1}{b^p},\qquad p\in\Q.
+\]
+由于 $b>1$，已证的 $a>1$ 情形连同其中的结论 (2) 说明 $\{b^{p_n}\}$ 与 $\{b^{q_n}\}$ 都收敛于同一个极限，记这个公共极限为 $L$。取 $M\in\N$ 使 $p_n\ge-M$ 对一切 $n$ 成立，则 $b^{p_n}\ge b^{-M}>0$，由极限的保序性得 $L\ge b^{-M}>0$。于是
+\[
+  a^{p_n}=\frac{1}{b^{p_n}}\longrightarrow\frac{1}{L},\qquad
+  a^{q_n}=\frac{1}{b^{q_n}}\longrightarrow\frac{1}{L}\quad(n\to\infty),
+\]
+这就同时证明了 (1) 与 (2)。
+
+最后，若 $a=1$，则 $a^{p_n}=a^{q_n}=1$ 为常数列，结论显然成立。
+\end{proof}
+
+\begin{remark}
+教材在证明 $0<a\le1$ 的情形时只写“所以结论 (1) 和 (2) 也仍然成立”。上面补出了两个关键细节：一是 $\{b^{p_n}\}$ 的极限 $L$ 必须为正，否则不能对倒数取极限；二是 $a=1$ 时数列为常数序列。
+\end{remark}
+
+\subsection{实数指数幂的定义}
+
+\begin{definition}[实数指数幂；教材定义与注记]\label{def:realpow}
+设 $a>0$，$x\in\R$。任取有理数列 $\{p_n\}\subset\Q$ 使 $p_n\to x$（由\lemref{lem:dense}(1)存在），定义
+\[
+  a^x:=\lim_{n\to\infty}a^{p_n}.
+\]
+由\lemref{lem:ratseq}(2)，该极限与有理逼近数列 $\{p_n\}$ 的选取无关，故定义是良定义的。
+\end{definition}
+
+\begin{remark}
+教材把 $x$ 为无理数与 $x$ 为有理数分开处理：先对无理数 $x$ 用上式定义 $a^x$，再用注记说明当 $x\in\Q$ 时取常数列 $p_n=x$ 仍有 $a^x=\lim a^{p_n}$，从而与\defref{def:ratpow}一致。本讲义把二者合并为对所有 $x\in\R$ 的统一表述。相容性验证如下：若 $x\in\Q$，取 $p_n=x$（$n=1,2,\cdots$），则按\defref{def:realpow}
+\[
+  a^x=\lim_{n\to\infty}a^{p_n}=\lim_{n\to\infty}a^x,
+\]
+右端的 $a^x$ 指\defref{def:ratpow}中的有理指数幂，故定义与有理情形一致，没有歧义。此外，\lemref{lem:ratseq}(1)保证数列 $\{a^{p_n}\}$ 确实收敛，\lemref{lem:dense}(1)保证逼近数列存在，这两点在教材的定义陈述中都是默认的。
+\end{remark}
+
+\subsection{实数指数幂的指数律与单调性}
+
+\begin{theorem}[实数指数幂的指数律与单调性；教材定理 2]\label{thm:reallaw}
+设 $a>0$，$x,y\in\R$。则
+\begin{enumerate}
+  \item $a^{x+y}=a^x a^y$；
+  \item 若 $a>1$ 且 $x<y$，则 $a^x<a^y$；若 $0<a<1$ 且 $x<y$，则 $a^x>a^y$。
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) 由\lemref{lem:dense}(1)取有理数列 $p_n\to x$，$q_n\to y$，则 $p_n+q_n\to x+y$。由\defref{def:realpow}、\thmref{thm:ratlaw}(1)以及极限的乘积法则，
+\[
+  a^{x+y}
+  =\lim_{n\to\infty}a^{p_n+q_n}
+  =\lim_{n\to\infty}\bigl(a^{p_n}a^{q_n}\bigr)
+  =\Bigl(\lim_{n\to\infty}a^{p_n}\Bigr)\Bigl(\lim_{n\to\infty}a^{q_n}\Bigr)
+  =a^x a^y.
+\]
+
+(2) 先设 $a>1$。取有理数列 $p_n\to x$，$q_n\to y$。因为 $x<y$，对充分大的 $n$ 有 $p_n<q_n$：取 $\eps=\frac{y-x}{2}$，当 $|p_n-x|<\eps$、$|q_n-y|<\eps$ 时，
+\[
+  p_n<x+\eps=\frac{x+y}{2}=y-\eps<q_n.
+\]
+于是由\thmref{thm:ratlaw}(2)，$a^{p_n}<a^{q_n}$；令 $n\to\infty$ 并利用极限的保序性，得 $a^x\le a^y$（弱单调性）。
+
+为得到严格不等式，由\lemref{lem:dense}(2)取有理数 $r,s$ 使 $x<r<s<y$。对 $x<r$ 与 $s<y$ 用上面刚证的弱单调性，再对有理指数用\thmref{thm:ratlaw}(2)，得
+\[
+  a^x\le a^r<a^s\le a^y,
+\]
+故 $a^x<a^y$。
+
+若 $0<a<1$，同样取 $p_n\to x$，$q_n\to y$，对充分大的 $n$ 有 $p_n<q_n$，由\thmref{thm:ratlaw}(2)得 $a^{p_n}>a^{q_n}$，令 $n\to\infty$ 得 $a^x\ge a^y$（弱单调性）。再由\lemref{lem:dense}(2)取有理数 $x<r<s<y$，同上得
+\[
+  a^x\ge a^r>a^s\ge a^y,
+\]
+故 $a^x>a^y$。
+\end{proof}
+
+\begin{remark}
+由\thmref{thm:reallaw}(1)及 $a^0=1$（$0$ 为有理数，与\defref{def:ratpow}相容），对任意 $x\in\R$ 有 $a^xa^{-x}=a^0=1$。又由\defref{def:realpow}及每一项 $a^{p_n}>0$ 可知 $a^x\ge0$，故必有
+\begin{equation}\label{eq:realpow-pos}
+  a^x>0,\qquad a^{-x}=\frac{1}{a^x}\qquad(x\in\R).
+\end{equation}
+教材在定理 2 的证明中未展开 $a<1$ 的单调性（只说“类似地讨论”），并且直接插入有理数 $r,s$ 而未说明其存在性；上面的证明补足了这两点。$a=1$ 时 $1^x=1$ 为常值函数，既不严格递增也不严格递减，通常不把它当作严格意义下的指数函数。
+\end{remark}
+
+\subsection{实数指数幂的 Lipschitz 估计}
+
+\begin{lemma}[实数指数幂的 Lipschitz 估计；教材引理 3]\label{lem:lipr}
+设 $a>1$，$x,y\in\R$ 且 $|x-y|<1$。则
+\[
+  \abs{a^x-a^y}\le a^y(a-1)\abs{x-y}.
+\]
+\end{lemma}
+
+\begin{proof}
+取有理数列 $p_n\to x$，$q_n\to y$。由于 $|p_n-q_n|\to|x-y|<1$，对充分大的 $n$ 有 $|p_n-q_n|<1$。对这些 $n$，由\lemref{lem:lipq}，
+\[
+  \abs{a^{p_n}-a^{q_n}}\le a^{q_n}(a-1)\abs{p_n-q_n}.
+\]
+由\defref{def:realpow}，$a^{p_n}\to a^x$，$a^{q_n}\to a^y$，$|p_n-q_n|\to|x-y|$。对不等式两边令 $n\to\infty$，利用绝对值的连续性及极限的保序性，得
+\[
+  \abs{a^x-a^y}\le a^y(a-1)\abs{x-y}.
+\]
+\end{proof}

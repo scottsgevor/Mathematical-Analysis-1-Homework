@@ -1,0 +1,89 @@
+% ============================================================
+%  第四节：指数函数的连续性、单调性与无穷远极限
+%  对应教材第 126 页定理 3、推论至第 127 页引理 4
+% ============================================================
+\section{指数函数的连续性、单调性与无穷远极限}\label{sec:cont}
+
+本节对应教材第 126 页定理 3、推论至第 127 页引理 4。前两节已经对 $a>1$ 与 $0<a<1$ 定义了实数指数幂 $a^x$，并建立了指数律、单调性与局部 Lipschitz 估计；下面据此证明指数函数的连续性，最后计算 $x\to\pm\infty$ 时的极限。
+
+\subsection{指数函数的连续性}
+
+\begin{theorem}[教材定理 3]\label{thm:cont}
+设 $a>1$。则指数函数 $f(x)=a^x$ 在 $\R=(-\infty,+\infty)$ 上有定义、严格递增且连续。
+\end{theorem}
+
+\begin{proof}
+由\defref{def:realpow}，$a^x$ 对一切 $x\in\R$ 有定义；由\thmref{thm:reallaw}(2)，$f$ 在 $\R$ 上严格递增。下面证明连续性。
+
+任取 $x_0\in\R$。设 $\{x_n\}\subset\R$ 满足 $x_n\to x_0$，由函数连续的序列刻画，只需证 $a^{x_n}\to a^{x_0}$。对充分大的 $n$ 有 $|x_n-x_0|<1$，于是由\lemref{lem:lipr}（取 $y=x_0$），
+\[
+  \abs{a^{x_n}-a^{x_0}}\le a^{x_0}(a-1)\abs{x_n-x_0}\longrightarrow0\quad(n\to\infty).
+\]
+故 $a^{x_n}\to a^{x_0}$，即 $f$ 在点 $x_0$ 连续。由 $x_0$ 的任意性，$f$ 在 $\R$ 上连续。
+\end{proof}
+
+\begin{corollary}[教材推论]\label{cor:cont-a}
+设 $0<a<1$。则指数函数 $f(x)=a^x$ 在 $\R$ 上有定义、严格递减且连续。
+\end{corollary}
+
+\begin{proof}
+令 $b=\frac{1}{a}>1$。对任意 $x\in\R$，取有理数列 $p_n\to x$。对每个 $n$ 有 $a^{p_n}=\frac{1}{b^{p_n}}$（\lemref{lem:ratseq}的证明中已证）。由\defref{def:realpow}，$b^{p_n}\to b^x$，而由\cref{eq:realpow-pos}知 $b^x>0$，故
+\[
+  a^x=\lim_{n\to\infty}a^{p_n}=\lim_{n\to\infty}\frac{1}{b^{p_n}}=\frac{1}{b^x}\qquad(x\in\R).
+\]
+由\thmref{thm:cont}，$b^x$ 在 $\R$ 上连续、严格递增且恒正；函数 $t\mapsto\frac{1}{t}$ 在 $(0,+\infty)$ 上连续且严格递减。由复合函数的连续性与单调性，$a^x=\frac{1}{b^x}$ 在 $\R$ 上连续且严格递减。
+\end{proof}
+
+\begin{remark}
+$a=1$ 时 $a^x=1$ 为常值函数，在 $\R$ 上连续；通常约定指数函数的底数满足 $a>0$ 且 $a\ne1$。教材推论只写 $0<a<1$，与这里一致。定理 3 的证明中教材称“只剩下关于连续性的结论尚待证明”，本讲义把“有定义”“严格递增”“连续”三件事的来源分别标明，并补出了推论中省略的极限与复合运算细节。
+\end{remark}
+
+\subsection{无穷远处的极限}
+
+\begin{lemma}[Bernoulli 不等式]\label{lem:bernoulli}
+设 $u>0$，$n\in\N$。则
+\[
+  (1+u)^n\ge 1+nu.
+\]
+\end{lemma}
+
+\begin{proof}
+对 $n$ 归纳。$n=1$ 时取等号。若结论对 $n$ 成立，则
+\[
+  (1+u)^{n+1}
+  =(1+u)^n(1+u)
+  \ge(1+nu)(1+u)
+  =1+(n+1)u+nu^2
+  \ge1+(n+1)u.
+\]
+\end{proof}
+
+\begin{lemma}[教材引理 4]\label{lem:limits}
+设 $a>1$。则
+\begin{enumerate}
+  \item $\displaystyle\lim_{x\to+\infty}a^x=+\infty$；
+  \item $\displaystyle\lim_{x\to-\infty}a^x=0$。
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) 对任意 $n\in\N$，由\lemref{lem:bernoulli}（取 $u=a-1>0$），
+\[
+  a^n=(1+(a-1))^n\ge1+n(a-1).
+\]
+任给 $E>0$，令 $\Delta=\dfrac{E}{a-1}+1$。当 $x>\Delta$ 时，$\lfloor x\rfloor>x-1>\dfrac{E}{a-1}$，且 $\lfloor x\rfloor\ge1$。于是由\thmref{thm:reallaw}(2)（$a>1$）与上式，
+\[
+  a^x\ge a^{\lfloor x\rfloor}\ge1+\lfloor x\rfloor(a-1)
+  >1+\frac{E}{a-1}(a-1)=1+E>E.
+\]
+故 $\lim\limits_{x\to+\infty}a^x=+\infty$。
+
+(2) 当 $x\to-\infty$ 时，$u=-x\to+\infty$。由\cref{eq:realpow-pos}，$a^x=a^{-u}=\frac{1}{a^u}$。由 (1)，$a^u\to+\infty$，故 $\frac{1}{a^u}\to0$，即
+\[
+  \lim_{x\to-\infty}a^x=0.
+\]
+\end{proof}
+
+\begin{remark}
+教材对 (1) 使用的估计 $a^n\ge1+n(a-1)$ 就是 Bernoulli 不等式，这里单列为\lemref{lem:bernoulli}并给出归纳证明；同时把取整函数 $\lfloor x\rfloor$ 的估计过程写清。由\thmref{thm:cont}与\lemref{lem:limits}，当 $a>1$ 时 $x\mapsto a^x$ 是 $\R$ 到 $(0,+\infty)$ 的严格递增连续双射，这为教材紧接着定义对数函数作好了准备；按作业范围，本讲义止于\lemref{lem:limits}。
+\end{remark}

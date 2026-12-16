@@ -1,25 +1,76 @@
+% ============================================================
+%  第一节：引言与整体结构
+% ============================================================
 \section{引言与整体结构}\label{sec:intro}
 
-（占位）本节说明讲义的整理范围与思路：阅读张筑生《数学分析新讲》（重排本·第一册·第 2 版）第 122 页例 5 至第 127 页引理 4 中关于指数函数的内容，按照「定义—引理—定理—推论」的逻辑顺序重新组织，并交代各部分之间的依赖关系。
+本讲义依据张筑生《数学分析新讲》（重排本·第一册·第 2 版）第 122 页例 5 至第 127 页引理 4，按照自己的理解重新整理其中关于指数函数的内容，目标是完整而严谨地建立实数指数幂 $a^x$ 的定义，并证明指数函数的基本分析性质。
 
-本讲义各部分内容的逻辑依赖关系如图~\ref{fig:logic} 所示。
+教材的路线可以概括为五步：
+\begin{enumerate}
+  \item 由算术根的存在唯一性（第 122 页例 5）定义有理指数幂 $a^\frac{m}{n}$；
+  \item 证明有理指数幂的指数律与单调性（定理 1），并建立定量估计（引理 1）；
+  \item 用有理数列逼近任意实数 $x$，证明 $a^{p_n}$ 收敛且极限与逼近数列的取法无关（引理 2）；
+  \item 由此定义实数指数幂 $a^x$，再把有理指数幂的运算性质与估计推广到实数指数（定理 2、引理 3）；
+  \item 由局部 Lipschitz 估计得到指数函数的连续性（定理 3 及其推论），最后求 $x\to\pm\infty$ 时的极限（引理 4）。
+\end{enumerate}
+
+需要指出的是，教材并不是从实数公理出发另起炉灶地重造指数函数，而是站在前面章节已经建立的实数性质与连续函数理论之上，用有理指数幂的极限来定义实数指数幂。教材在这一过程中的叙述比较简洁，若干定义与证明步骤被省略或一笔带过。本讲义按“定义—引理—定理—推论”的顺序重新组织，并显式补全了以下环节：
+\begin{itemize}
+  \item 有理指数幂定义的良定义性（与分数表示无关，见\propref{prop:welldef}）；
+  \item 自然数指数幂与整数指数幂的定义及性质、AM--GM 不等式与 Bernoulli 不等式（见\lemref{lem:natpow}、\lemref{lem:intpow}、\lemref{lem:amgm}与\lemref{lem:bernoulli}）；
+  \item 有理数在实数中的逼近性质（见\lemref{lem:dense}），以及 $a^x$ 对所有实数 $x$ 的统一刻画（见\defref{def:realpow}）；
+  \item 底数 $0<a<1$ 与 $a=1$ 情形的细节，以及教材中省略的极限论证。
+\end{itemize}
+
+全讲义各部分内容的逻辑依赖关系如\cref{fig:logic}所示。
 
 \begin{figure}[htbp]
   \centering
   \begin{tikzpicture}[
-      node distance=10mm and 14mm,
-      box/.style={draw, rounded corners=2pt, align=center,
-                  inner sep=4pt, font=\small, minimum width=2.6cm},
-      arr/.style={-{Stealth[length=2.2mm]}, thick}
+      font=\small,
+      >={Stealth[length=2mm]},
+      box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt,
+                  minimum height=0.82cm, text width=4.3cm},
+      aux/.style={draw, dashed, rounded corners=2pt, align=center, inner sep=3pt,
+                  minimum height=0.78cm, text width=3.15cm, font=\footnotesize},
+      arr/.style={->, thick},
+      darr/.style={->, dashed}
     ]
-    \node[box] (def)  {定义\\（指数函数）};
-    \node[box, right=of def]  (lem)  {引理\\（基本性质）};
-    \node[box, right=of lem]  (thm)  {定理\\（主要结论）};
-    \node[box, below=of lem]  (rem)  {注\\（补充论证）};
-    \draw[arr] (def) -- (lem);
-    \draw[arr] (lem) -- (thm);
-    \draw[arr] (lem) -- (rem);
+    % 主链
+    \node[box] (root)    {算术根的存在唯一性\\（教材例 5）};
+    \node[box, below=4mm of root]    (ratdef)  {有理指数幂的定义与良定义性};
+    \node[box, below=4mm of ratdef]  (ratlaw)  {有理指数幂的指数律与单调性\\（教材定理 1）};
+    \node[box, below=4mm of ratlaw]  (lipq)    {有理指数幂的 Lipschitz 估计\\（教材引理 1）};
+    \node[box, below=4mm of lipq]    (seq)     {有理逼近的收敛性与极限唯一性\\（教材引理 2）};
+    \node[box, below=4mm of seq]     (realdef) {实数指数幂的定义\\$a^x=\lim\limits_{n\to\infty}a^{p_n}$};
+    \node[box, below=4mm of realdef] (reallaw) {实数指数幂的指数律与单调性\\（教材定理 2）};
+    \node[box, below=4mm of reallaw] (lipr)    {实数指数幂的 Lipschitz 估计\\（教材引理 3）};
+    \node[box, below=4mm of lipr]    (cont)    {连续性、严格单调性\\（教材定理 3 与推论）};
+    \node[box, below=4mm of cont]    (lim)     {无穷远处的极限\\（教材引理 4）};
+
+    % 辅助结论
+    \node[aux, right=8mm of ratdef] (intpow) {自然数指数幂与\\整数指数幂的性质};
+    \node[aux, right=8mm of lipq]   (amgm)   {AM--GM 不等式};
+    \node[aux, right=8mm of seq]    (dense)  {有理逼近引理\\（$\Q$ 的稠密性）};
+    \node[aux, right=8mm of lim]    (bern)   {Bernoulli 不等式};
+
+    % 主链箭头
+    \draw[arr] (root) -- (ratdef);
+    \draw[arr] (ratdef) -- (ratlaw);
+    \draw[arr] (ratlaw) -- (lipq);
+    \draw[arr] (lipq) -- (seq);
+    \draw[arr] (seq) -- (realdef);
+    \draw[arr] (realdef) -- (reallaw);
+    \draw[arr] (reallaw) -- (lipr);
+    \draw[arr] (lipr) -- (cont);
+    \draw[arr] (cont) -- (lim);
+
+    % 辅助箭头
+    \draw[darr] (intpow) -- (ratdef);
+    \draw[darr] (amgm) -- (lipq);
+    \draw[darr] (dense) -- (seq);
+    \draw[darr] (bern) -- (lim);
   \end{tikzpicture}
-  \caption{各部分内容的逻辑依赖关系（占位示意，请按实际整理结果修改）}
+  \caption{本讲义内容的逻辑依赖关系（实线为主干链条，虚线为主要使用该辅助结论的位置）}
   \label{fig:logic}
 \end{figure}

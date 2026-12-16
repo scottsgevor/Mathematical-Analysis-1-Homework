@@ -135,6 +135,14 @@
 \numberwithin{equation}{section}
 \renewcommand{\proofname}{证明}
 
+% 定理类环境共享计数器，cleveref 会统一按计数器名称“定义”输出；
+% 这里改用显式宏引用，以便分别显示 定义 / 命题 / 引理 / 定理 / 推论
+\newcommand{\defref}[1]{定义~\ref{#1}}
+\newcommand{\propref}[1]{命题~\ref{#1}}
+\newcommand{\lemref}[1]{引理~\ref{#1}}
+\newcommand{\thmref}[1]{定理~\ref{#1}}
+\newcommand{\corref}[1]{推论~\ref{#1}}
+
 % ---------- 声明页条目（居中式悬挂排版，仿原手册版权声明页） ----------
 \newcommand{\statementitem}[2]{%
   \par\addvspace{1.2em}%
