@@ -3,38 +3,38 @@
 % ============================================================
 \section{小结：逻辑结构与对教材论证的补充}\label{sec:conclusion}
 
-本讲义完成了从算术根到实数指数幂及其分析性质的完整构建。整个论证可以概括为一条主线：由算术根的存在唯一性（\propref{prop:root}）定义有理指数幂并验证其良定义性（\propref{prop:welldef}），得到有理指数律与单调性（\thmref{thm:ratlaw}）及局部 Lipschitz 估计（\lemref{lem:lipq}）；借助 Cauchy 收敛准则证明有理逼近序列的极限存在且唯一（\lemref{lem:ratseq}），从而对一切实数 $x$ 定义 $a^x$（\defref{def:realpow}）；再把指数律、单调性与 Lipschitz 估计推广到实数指数（\thmref{thm:reallaw}、\lemref{lem:lipr}），得到指数函数的严格单调性与连续性（\thmref{thm:cont}、\corref{cor:cont-a}），最后求出无穷远处的极限（\lemref{lem:limits}）。
+本讲义从自然数指数幂出发，经整数指数幂、算术根与有理指数幂，完成了实数指数幂及其分析性质的完整构建。整个论证可以概括为一条主线：先由递归定义给出自然数指数幂（\defref{def:natpow}）并用归纳法证明其运算律与单调性（\lemref{lem:natpow}），再用负指数延拓到整数指数幂（\lemref{lem:intpow}）；随后由算术根的存在唯一性（\propref{prop:root}）定义有理指数幂并验证其良定义性（\propref{prop:welldef}），得到有理指数律与单调性（\thmref{thm:ratlaw}）及局部 Lipschitz 估计（\lemref{lem:lipq}）；借助有理逼近性质（\lemref{lem:dense}，重述教材第一章\S 1 的有尽小数稠密性）与 Cauchy 收敛准则证明有理逼近序列的极限存在且唯一（\lemref{lem:ratseq}），从而对一切实数 $x$ 定义 $a^x$（\defref{def:realpow}）；再把指数律、单调性与 Lipschitz 估计推广到实数指数（\thmref{thm:reallaw}、\lemref{lem:lipr}），得到指数函数的严格单调性与连续性（\thmref{thm:cont}、\corref{cor:cont-a}），最后求出无穷远处的极限（\lemref{lem:limits}）。
 
-在整理过程中，凡教材省略或一笔带过的论证，本讲义均以显式陈述与证明补出，主要对应关系见\cref{tab:gaps}。
+教材第一章已经证明、本文按后文所需形式重述的结论（有尽小数稠密性、AM--GM 不等式与 Bernoulli 不等式）在各对应小节均已注明出处；教材省略或一笔带过的论证，本讲义则以显式陈述与证明补出。两者的主要对应关系见\cref{tab:gaps}。
 
 \begin{table}[htbp]
   \centering
-  \caption{教材中被省略或简述的环节与本讲义的补充}\label{tab:gaps}
+  \caption{教材的处理与本讲义的补充或重述对照}\label{tab:gaps}
   \footnotesize
   \renewcommand{\arraystretch}{1.2}
   \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{6.7cm}@{}}
     \toprule
-    教材位置 & 教材的处理 & 本讲义的补充 \\
+    教材位置 & 教材的处理 & 本讲义的补充或重述 \\
     \midrule
-    第 122 页例 5 & 直接引用 $x^n$ 的连续性、值域与反函数定理 & \propref{prop:root}分步证明存在唯一性、单调性与连续性 \\
-    第 122 页有理指数幂定义 & 未验证 $a^{\frac{m}{n}}$ 与分数表示无关 & \propref{prop:welldef}证明良定义性及 $(a^{\frac{1}{n}})^p=(a^p)^{\frac{1}{n}}$ \\
-    第 122--123 页（隐含前提） & 直接使用 $x^n$（$n\in\N$）与 $a^m$（$m\in\Z$），未给出自然数、整数指数幂的定义及运算律证明 & \lemref{lem:natpow}、\lemref{lem:intpow}补出递归定义、归纳证明与负指数延拓 \\
-    第 123 页定理 1 & 通分证明中直接写 $a^p=(a^{\frac{1}{n}})^k$ & 结合\propref{prop:welldef}给出完整证明 \\
-    第 123--124 页引理 1 & 引用第一章 §5 已证的 AM--GM 不等式；写 $a^{\frac{m}{n}}=(a^m)^{\frac{1}{n}}$ & 由\propref{prop:welldef}(2)保证两种写法一致；\lemref{lem:amgm}按教材结论重述并附归纳证明便于查阅 \\
-    第 124--125 页引理 2 & $0<a<1$ 情形写出 $a^{p_n}=\frac{1}{(1/a)^{p_n}}$ 后直接断言结论成立（$a=1$ 已单独说明） & \lemref{lem:ratseq}补出公共极限 $L>0$ 与倒数取极限的运算细节 \\
-    第 125 页定义与注记 & 仅对无理数 $x$ 给出定义；有理逼近数列的存在性由第一章 §1 的有尽小数稠密性保证，但定义处未注明 & \defref{def:realpow}对所有实数统一给出定义，并验证与有理指数幂相容；\lemref{lem:dense}按有理数列形式重述教材第一章 §1 的稠密性并给出十进制截断构造 \\
-    第 125--126 页定理 2 & $a<1$ 称“类似地讨论”；插入有理数 $r,s$ 由第一章 §1 稠密性保证但未注明；未提 $a=1$ & \thmref{thm:reallaw}分别证明两种底数的单调性；用\lemref{lem:dense}(2)（重述第一章 §1）说明 $r,s$ 存在；注记补充 $a^x>0$ 与 $a=1$ 的情形 \\
-    第 126 页引理 3 & 对不等式取极限的步骤较略 & \lemref{lem:lipr}补出数列极限与保序性的完整过程 \\
-    第 126 页定理 3 与推论 & 定理 3 用序列刻画只集中证明连续性；推论断言 $a^x=\frac{1}{(\frac{1}{a})^x}$ & \thmref{thm:cont}改用 ε--δ 语言由\lemref{lem:lipr}直接取 $\delta$ 证明连续性；\corref{cor:cont-a}补出实数指数的倒数恒等式与复合函数论证 \\
-    第 127 页引理 4 & 引用第一章 §5 已证的 Bernoulli 不等式；取整估计未展开 & \lemref{lem:limits}写清 $\Delta$ 的取法与 $\lfloor x\rfloor$ 的估计；\lemref{lem:bernoulli}按教材结论重述并附归纳证明便于查阅 \\
+    第 122 页例 5 & 直接引用 $x^n$ 的连续性、值域与反函数定理 & \propref{prop:root} 分步证明存在唯一性、单调性与连续性 \\
+    第 122 页有理指数幂定义 & 未验证 $a^{\frac{m}{n}}$ 与分数表示无关 & \propref{prop:welldef} 证明良定义性及 $(a^{\frac{1}{n}})^p=(a^p)^{\frac{1}{n}}$ \\
+    第 122--123 页（隐含前提） & 直接使用 $x^n$（$n\in\N$）与 $a^m$（$m\in\Z$），未给出自然数、整数指数幂的定义及运算律证明 & \lemref{lem:natpow}、\lemref{lem:intpow} 补出递归定义、归纳证明与负指数延拓 \\
+    第 123 页定理 1 & 通分证明中直接写 $a^p=(a^{\frac{1}{n}})^k$ & 结合\propref{prop:welldef} 给出完整证明 \\
+    第 123--124 页引理 1 & 引用第一章\S 5 已证的 AM--GM 不等式；写 $a^{\frac{m}{n}}=(a^m)^{\frac{1}{n}}$ & 由\propref{prop:welldef}(2)保证两种写法一致；\lemref{lem:amgm} 按教材结论重述并附归纳证明便于查阅 \\
+    第 124--125 页引理 2 & $0<a<1$ 情形写出 $a^{p_n}=\frac{1}{(1/a)^{p_n}}$ 后直接断言结论成立（$a=1$ 已单独说明） & \lemref{lem:ratseq} 补出公共极限 $L>0$ 与倒数取极限的运算细节 \\
+    第 125 页定义与注记 & 仅对无理数 $x$ 给出定义；有理逼近数列的存在性由第一章\S 1 的有尽小数稠密性保证，但定义处未注明 & \defref{def:realpow} 对所有实数统一给出定义，并验证与有理指数幂相容；\lemref{lem:dense} 按有理数列形式重述教材第一章\S 1 的稠密性并给出十进制截断构造 \\
+    第 125--126 页定理 2 & $a<1$ 称“类似地讨论”；插入有理数 $r,s$ 由第一章\S 1 稠密性保证但未注明；未提 $a=1$ & \thmref{thm:reallaw} 分别证明两种底数的单调性；用\lemref{lem:dense}(2)（重述第一章\S 1）说明 $r,s$ 存在；注记补充 $a^x>0$ 与 $a=1$ 的情形 \\
+    第 126 页引理 3 & 对不等式取极限的步骤较略 & \lemref{lem:lipr} 补出数列极限与保序性的完整过程 \\
+    第 126 页定理 3 与推论 & 定理 3 用序列刻画只集中证明连续性；推论断言 $a^x=\frac{1}{(\frac{1}{a})^x}$ & \thmref{thm:cont} 改用 $\epsilon$--$\delta$ 语言由\lemref{lem:lipr} 直接取 $\delta$ 证明连续性；\corref{cor:cont-a} 补出实数指数的倒数恒等式与复合函数论证 \\
+    第 127 页引理 4 & 引用第一章\S 5 已证的 Bernoulli 不等式；取整估计未展开 & \lemref{lem:limits} 写清 $\Delta$ 的取法与 $\lfloor x\rfloor$ 的估计；\lemref{lem:bernoulli} 按教材结论重述并附归纳证明便于查阅 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \paragraph{几点说明}
 \begin{enumerate}
-  \item 本讲义没有改变教材的知识路线与结论，只是把隐含的代数前提、有理数的逼近性质以及极限运算的细节显式化；所有补充论证仅用到教材前文已经建立的实数基本性质与连续函数基本定理（见第 2 节开头的“引用的先前结论”）。
+  \item 本讲义没有改变教材的知识路线与结论，只是把隐含的代数前提（自然数、整数指数幂的定义与运算律）、有理逼近的有理数列表述以及极限运算的细节显式化，并按后文所需形式重述了教材第一章已证的有尽小数稠密性、AM--GM 不等式与 Bernoulli 不等式；所有补充论证仅用到教材前文已经建立的实数基本性质与连续函数基本定理（见第 2 节开头的“引用的先前结论”）。
   \item 定义实数指数幂时，本讲义对所有 $x\in\R$ 统一使用 $a^x=\lim a^{p_n}$（$p_n\in\Q,\ p_n\to x$）。这样既覆盖了教材中对无理数 $x$ 的定义，也自动包含了教材注记中对有理数 $x$ 的相容性结论。
   \item 指数函数通常约定底数 $a>0$ 且 $a\ne1$：$a>1$ 时严格递增，$0<a<1$ 时严格递减，两者都连续；$a=1$ 时为常值函数 $1$，不具有严格单调性。
-  \item 教材在\lemref{lem:limits}之后利用 $a>1$ 时 $a^x$ 把 $\R$ 一对一地映成 $(0,+\infty)$ 来定义对数函数 $\log_a y$；按作业要求，本文的整理范围到\lemref{lem:limits}为止。
+  \item 教材在\lemref{lem:limits} 之后利用 $a>1$ 时 $a^x$ 把 $\R$ 一对一地映成 $(0,+\infty)$ 来定义对数函数 $\log_a y$；按作业要求，本文的整理范围到\lemref{lem:limits} 为止。
 \end{enumerate}
