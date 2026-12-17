@@ -4,7 +4,7 @@
 % ============================================================
 \section{从有理指数幂到实数指数幂}\label{sec:real}
 
-本节对应教材第 124 页引理 2 至第 126 页引理 3。核心问题是：当指数 $x$ 为任意实数时，如何用有理指数幂的极限来定义 $a^x$。为此，先证明有理数在实数中的逼近性质，再证明有理指数幂序列的收敛性与极限的唯一性，然后给出实数指数幂的定义，并把有理情形的指数律、单调性与 Lipschitz 估计推广到实数情形。
+本节对应教材第 124 页引理 2 至第 126 页引理 3。核心问题是：当指数 $x$ 为任意实数时，如何用有理指数幂的极限来定义 $a^x$。为此，先重述有理数在实数中的逼近性质（其依据是教材第一章 §1 的有尽小数稠密性），再证明有理指数幂序列的收敛性与极限的唯一性，然后给出实数指数幂的定义，并把有理情形的指数律、单调性与 Lipschitz 估计推广到实数情形。
 
 \subsection{有理数的逼近性质}
 
@@ -28,6 +28,10 @@
 则 $\alpha<r\le\alpha+10^{-n}<\alpha+\frac{\beta-\alpha}{3}<\beta$。再取 $m\in\N$ 使 $10^{-m}<\beta-r$（因 $\beta-r>0$），令 $s=r+10^{-m}\in\Q$，则 $\alpha<r<s<\beta$。
 \end{proof}
 
+\begin{remark}
+教材第一章\S 1 已经证明：对任意实数 $\alpha<\beta$，存在有尽小数 $c$ 满足 $\alpha<c<\beta$（有尽小数在实数系中处处稠密）；\S 3 引理 1 进一步给出任意精度的有尽小数逼近 $\alpha\le x\le\alpha'$，$\alpha'-\alpha<\varepsilon$。由于有尽小数都是有理数，\lemref{lem:dense} 的两个结论都是这些事实的直接推论。这里按后文所需的“有理数列”形式重述，并用十进制截断与阿基米德性给出显式构造，便于直接引用，不属于对教材的补充。
+\end{remark}
+
 \subsection{有理指数幂序列的收敛性与极限的唯一性}
 
 \begin{lemma}[教材引理 2]\label{lem:ratseq}
@@ -44,7 +48,7 @@
 \begin{proof}
 先设 $a>1$。
 
-(1) 收敛数列 $\{p_n\}$ 有界且为基本序列（Cauchy 列）。取 $M\in\N$ 使 $|p_n|\le M$ 对一切 $n$ 成立。任给 $\eps\in(0,1)$，由 Cauchy 准则，存在 $N\in\N$，使 $m,n>N$ 时 $|p_m-p_n|<\eps<1$。于是由\lemref{lem:lipq}及 $p_n\le M$，
+(1) 收敛数列 $\{p_n\}$ 有界且为基本序列（Cauchy 列）。取 $M\in\N$ 使 $|p_n|\le M$ 对一切 $n$ 成立。任给 $\eps\in(0,1)$，由 Cauchy 准则，存在 $N\in\N$，使 $m,n>N$ 时 $|p_m-p_n|<\eps<1$。于是由\lemref{lem:lipq} 及 $p_n\le M$，
 \[
   |a^{p_m}-a^{p_n}|
   \le a^{p_n}(a-1)|p_m-p_n|
@@ -52,7 +56,7 @@
 \]
 这说明 $\{a^{p_n}\}$ 是基本序列，由 Cauchy 收敛准则知其收敛。
 
-(2) 取 $M\in\N$ 使 $|q_n|\le M$ 对一切 $n$ 成立。任给 $\eps\in(0,1)$，由 $p_n-q_n\to0$，存在 $N\in\N$，使 $n>N$ 时 $|p_n-q_n|<\eps<1$。于是由\lemref{lem:lipq}及 $q_n\le M$，
+(2) 取 $M\in\N$ 使 $|q_n|\le M$ 对一切 $n$ 成立。任给 $\eps\in(0,1)$，由 $p_n-q_n\to0$，存在 $N\in\N$，使 $n>N$ 时 $|p_n-q_n|<\eps<1$。于是由\lemref{lem:lipq} 及 $q_n\le M$，
 \[
   |a^{p_n}-a^{q_n}|
   \le a^{q_n}(a-1)|p_n-q_n|
@@ -66,7 +70,7 @@
   =\lim_{n\to\infty}a^{q_n}.
 \]
 
-现设 $0<a<1$。令 $b=\frac{1}{a}>1$。对有理数 $p\in\Q$，由\propref{prop:root}的算术根唯一性有 $b^{\frac{1}{n}}=\frac{1}{a^{\frac{1}{n}}}$（二者均为正，且 $n$ 次幂都等于 $\frac{1}{a}$），从而由\defref{def:ratpow}与\lemref{lem:intpow}得
+现设 $0<a<1$。令 $b=\frac{1}{a}>1$。对有理数 $p\in\Q$，由\propref{prop:root} 的算术根唯一性有 $b^{\frac{1}{n}}=\frac{1}{a^{\frac{1}{n}}}$（二者均为正，且 $n$ 次幂都等于 $\frac{1}{a}$），从而由\defref{def:ratpow} 与\lemref{lem:intpow} 得
 \[
   b^p=\frac{1}{a^p},\qquad\text{即}\qquad a^p=\frac{1}{b^p},\qquad p\in\Q.
 \]
@@ -81,7 +85,7 @@
 \end{proof}
 
 \begin{remark}
-教材在证明 $0<a\le1$ 的情形时只写“所以结论 (1) 和 (2) 也仍然成立”。上面补出了两个关键细节：一是 $\{b^{p_n}\}$ 的极限 $L$ 必须为正，否则不能对倒数取极限；二是 $a=1$ 时数列为常数序列。
+教材在 $0<a<1$ 的情形写出 $a^{p_n}=\frac{1}{(1/a)^{p_n}}$、$a^{q_n}=\frac{1}{(1/a)^{q_n}}$ 后直接断言“结论 (1) 和 (2) 也仍然成立”；上面补出了其中的细节：由已证的 $a>1$ 情形及结论 (2)，$\{b^{p_n}\}$ 与 $\{b^{q_n}\}$（$b=\frac{1}{a}$）收敛于同一极限 $L$，再说明 $L>0$，从而可以对倒数取极限。$a=1$ 时的常数列情形教材已经单独明确处理。
 \end{remark}
 
 \subsection{实数指数幂的定义}
@@ -95,11 +99,11 @@
 \end{definition}
 
 \begin{remark}
-教材把 $x$ 为无理数与 $x$ 为有理数分开处理：先对无理数 $x$ 用上式定义 $a^x$，再用注记说明当 $x\in\Q$ 时取常数列 $p_n=x$ 仍有 $a^x=\lim a^{p_n}$，从而与\defref{def:ratpow}一致。本讲义把二者合并为对所有 $x\in\R$ 的统一表述。相容性验证如下：若 $x\in\Q$，取 $p_n=x$（$n=1,2,\cdots$），则按\defref{def:realpow}
+教材把 $x$ 为无理数与 $x$ 为有理数分开处理：先对无理数 $x$ 用上式定义 $a^x$，再用注记说明当 $x\in\Q$ 时取常数列 $p_n=x$ 仍有 $a^x=\lim a^{p_n}$，从而与\defref{def:ratpow} 一致。本讲义把二者合并为对所有 $x\in\R$ 的统一表述。相容性验证如下：若 $x\in\Q$，取 $p_n=x$（$n=1,2,\cdots$），则按\defref{def:realpow}
 \[
   a^x=\lim_{n\to\infty}a^{p_n}=\lim_{n\to\infty}a^x,
 \]
-右端的 $a^x$ 指\defref{def:ratpow}中的有理指数幂，故定义与有理情形一致，没有歧义。此外，\lemref{lem:ratseq}(1)保证数列 $\{a^{p_n}\}$ 确实收敛，\lemref{lem:dense}(1)保证逼近数列存在，这两点在教材的定义陈述中都是默认的。
+右端的 $a^x$ 指\defref{def:ratpow} 中的有理指数幂，故定义与有理情形一致，没有歧义。此外，\lemref{lem:ratseq}(1)保证数列 $\{a^{p_n}\}$ 确实收敛，\lemref{lem:dense}(1)保证逼近数列存在；后者源于教材第一章\S 1 的有尽小数稠密性（见\lemref{lem:dense} 后的注），教材在定义处没有重复说明。
 \end{remark}
 
 \subsection{实数指数幂的指数律与单调性}
@@ -142,7 +146,7 @@
 \end{proof}
 
 \begin{remark}
-由\thmref{thm:reallaw}(1)及 $a^0=1$（$0$ 为有理数，与\defref{def:ratpow}相容），对任意 $x\in\R$ 有 $a^xa^{-x}=a^0=1$。又由\defref{def:realpow}及每一项 $a^{p_n}>0$ 可知 $a^x\ge0$，故必有
+由\thmref{thm:reallaw}(1)及 $a^0=1$（$0$ 为有理数，与\defref{def:ratpow} 相容），对任意 $x\in\R$ 有 $a^xa^{-x}=a^0=1$。又由\defref{def:realpow} 及每一项 $a^{p_n}>0$ 可知 $a^x\ge0$，故必有
 \begin{equation}\label{eq:realpow-pos}
   a^x>0,\qquad a^{-x}=\frac{1}{a^x}\qquad(x\in\R).
 \end{equation}
